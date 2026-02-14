@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For wine 💕</title>
+
+<style>
+:root{
+  --bg1:#fff0f6;
+  --bg2:#ffe6f2;
+  --glass:rgba(255,255,255,0.55);
+  --text:#111;
+  --accent:#ff4d8d;
+}
+
+body.dark{
+  --bg1:#0f0f0f;
+  --bg2:#1b1b1b;
+  --glass:rgba(255,255,255,0.08);
+  --text:#ffffff;
+  --accent:#ff79c6;
+}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  transition:0.4s ease;
+  text-align:center;
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Page system */
+.page{
+  display:none;
+  opacity:0;
+  width:100%;
+  padding:40px 20px;
+  animation:fadeIn 0.6s ease forwards;
+}
+.page.active{
+  display:block;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* Glass card */
+.glass{
+  backdrop-filter:blur(25px);
+  background:var(--glass);
+  border-radius:24px;
+  padding:40px;
+  margin:25px auto;
+  max-width:650px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* Text animations */
+.animate-text{
+  opacity:0;
+  animation:slideIn 0.8s ease forwards;
+}
+
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Delay classes */
+.delay-1{animation-delay:0.3s;}
+.delay-2{animation-delay:0.6s;}
+.delay-3{animation-delay:0.9s;}
+.delay-4{animation-delay:1.2s;}
+
+/* Buttons */
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:14px;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s ease;
+  font-size:15px;
+}
+button:hover{transform:scale(1.05);}
+
+.nav-buttons{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:15px;
+  z-index:100;
+}
+
+/* Dark toggle */
+.toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:28px;
+  z-index:1000;
+  cursor:pointer;
+  transition:0.3s;
+}
+.toggle:hover{transform:rotate(20deg) scale(1.1);}
+
+/* From Line */
+.fromLine{
+  margin-top:15px;
+  font-weight:600;
+  letter-spacing:1px;
+  opacity:0.85;
+  font-size:15px;
+}
+
+/* Chat */
+.chat{text-align:left;}
+.msg{
+  padding:14px 18px;
+  border-radius:18px;
+  margin:10px 0;
+  max-width:75%;
+  opacity:0;
+  animation:slideIn 0.6s ease forwards;
+}
+.msg:nth-child(1){animation-delay:0.2s;}
+.msg:nth-child(2){animation-delay:0.5s;}
+.msg:nth-child(3){animation-delay:0.8s;}
+.msg:nth-child(4){animation-delay:1.1s;}
+
+.you{background:var(--accent);color:white;margin-left:auto;}
+.her{background:#ddd;}
+body.dark .her{background:#333;color:white;}
+
+/* Scanner */
+.progress{
+  height:18px;
+  background:#ccc;
+  border-radius:12px;
+  overflow:hidden;
+  margin:20px 0;
+}
+.bar{
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width 2s ease;
+}
+
+/* Badges */
+.badge{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:20px;
+  background:var(--accent);
+  color:white;
+  margin:8px;
+  font-size:14px;
+  opacity:0;
+  animation:slideIn 0.6s ease forwards;
+}
+.badge:nth-child(1){animation-delay:0.3s;}
+.badge:nth-child(2){animation-delay:0.6s;}
+.badge:nth-child(3){animation-delay:0.9s;}
+
+/* Hacker */
+#hacker{
+  position:fixed;
+  inset:0;
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  padding:40px;
+  display:none;
+  text-align:left;
+  z-index:999;
+  font-size:18px;
+}
+
+#hacker p{
+  opacity:0;
+  animation:slideIn 0.5s ease forwards;
+}
+#hacker p:nth-child(1){animation-delay:0.2s;}
+#hacker p:nth-child(2){animation-delay:0.7s;}
+#hacker p:nth-child(3){animation-delay:1.2s;}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  font-size:24px;
+  animation:fly 1.2s linear forwards;
+}
+@keyframes fly{
+  0%{opacity:1;transform:translateY(0);}
+  100%{opacity:0;transform:translateY(-250px);}
+}
+
+/* Credit */
+.credit{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  text-align:right;
+  font-size:13px;
+  opacity:0.7;
+  font-weight:600;
+  line-height:1.4;
+}
+
+/* Page indicator */
+.page-indicator{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:14px;
+  font-weight:600;
+  opacity:0.6;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .glass{
+    padding:30px 20px;
+    max-width:90%;
+  }
+  button{padding:12px 20px;font-size:14px;}
+  .nav-buttons{bottom:20px;}
+  .credit{font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<div class="toggle" onclick="toggleMode()" id="modeBtn">🌙</div>
+<div class="page-indicator" id="pageNum">1 / 9</div>
+<div class="credit">Developed by<br>Haseeb</div>
+
+<!-- PAGE 1: HERO -->
+<div class="page active" id="page1">
+  <div style="margin-top:-50px;">
+    <h1 id="typingTitle" style="font-size:clamp(24px,5vw,48px);margin:20px 0;"></h1>
+    <p class="fromLine animate-text delay-3">From Sultan → wine 💕</p>
+  </div>
+</div>
+
+<!-- PAGE 2: FRIENDSHIP LETTER -->
+<div class="page" id="page2">
+  <h2 class="animate-text" style="font-size:32px;">Love Letter 💕</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:18px;">My Dearest wine 🌹</p>
+    <p class="animate-text delay-2" style="font-size:17px;">Every moment with you feels like a dream. You're the sunshine in my life, the reason I smile every day.</p>
+    <p class="animate-text delay-3" style="font-size:17px;">From our first date to every laugh we share — you're not just my girlfriend, you're my everything 💕</p>
+    <p class="animate-text delay-4" style="font-size:17px;">I love you more than words can say.</p>
+    <p class="animate-text delay-5" style="font-size:17px; font-weight:600;">Forever yours, Sultan 👑</p>
+  </div>
+</div>
+
+<!-- PAGE 3: SURPRISE -->
+<div class="page" id="page3">
+  <h2 class="animate-text" style="font-size:32px;">Surprise 🎁</h2>
+  <div class="glass">
+    <button class="animate-text delay-1" onclick="surprise()">Open Surprise</button>
+    <div id="surpriseMsg" style="display:none;margin-top:20px;">
+      <h3 class="animate-text">You're the love of my life 💕</h3>
+      <p class="animate-text delay-1">PS: I fall in love with you more every day 🌹</p>
+      <p class="animate-text delay-2" style="font-size:18px; font-weight:600;">- Sultan</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: QUIZ -->
+<div class="page" id="page4">
+  <h2 class="animate-text" style="font-size:32px;">Love Quiz 💕</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:18px;margin-bottom:20px;">What does Sultan love most about wine?</p>
+    <button class="animate-text delay-2" onclick="quiz(true)">Everything about her</button>
+    <button class="animate-text delay-2" onclick="quiz(false)">Just her smile</button>
+    <p id="quizResult" style="margin-top:20px;font-size:20px;font-weight:600;"></p>
+  </div>
+</div>
+
+<!-- PAGE 5: CHAT -->
+<div class="page" id="page5">
+  <h2 class="animate-text" style="font-size:32px;">Our Chat 💬</h2>
+  <div class="glass chat">
+    <div class="msg her">Why did you make this for me? 🥺</div>
+    <div class="msg you">Because you're my world 💕</div>
+    <div class="msg her">You're so sweet! 😭❤️</div>
+    <div class="msg you">Anything for you, my love 🌹</div>
+    <div class="msg her">I love you so much 💕</div>
+    <div class="msg you">I love you more 👑</div>
+  </div>
+</div>
+
+<!-- PAGE 6: SCANNER -->
+<div class="page" id="page6">
+  <h2 class="animate-text" style="font-size:32px;">Love Analyzer 💕</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:16px; margin-bottom:15px;">Analyzing wine's perfection level...</p>
+    <div class="progress animate-text delay-1">
+      <div class="bar" id="bar"></div>
+    </div>
+    <p id="scanResult" style="font-size:18px;line-height:1.8;margin:20px 0;"></p>
+    <button class="animate-text delay-2" onclick="scan()">Start Analysis</button>
+  </div>
+</div>
+
+<!-- PAGE 7: SECRET ACCESS -->
+<div class="page" id="page7">
+  <h2 class="animate-text" style="font-size:32px;">Secret Message 🔐</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:17px;margin-bottom:25px;">Unlocking Sultan's heart...</p>
+    <button class="animate-text delay-2" onclick="hack()">Read Secret Message</button>
+  </div>
+</div>
+
+<div id="hacker">
+  <p>>>> Loading secret message...</p>
+  <p>>>> Decrypting...</p>
+  <p>>>> Message unlocked! 💕</p>
+  <p>>>> "wine, you are my dream come true"</p>
+  <p>>>> "Every day with you is a blessing"</p>
+  <p>>>> "I promise to love you forever - Sultan 👑"</p>
+</div>
+
+<!-- PAGE 8: BADGES -->
+<div class="page" id="page8">
+  <h2 class="animate-text" style="font-size:32px;">Love Awards 🏆</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:17px;margin-bottom:20px;">wine's Achievements ✨</p>
+    <div class="badge">Most Beautiful Girl 🌹</div>
+    <div class="badge">Perfect Girlfriend 💕</div>
+    <div class="badge">Sultan's Queen 👑</div>
+    <div class="badge">Love of My Life 💖</div>
+    <div class="badge">My Forever 💍</div>
+  </div>
+</div>
+
+<!-- PAGE 9: EMERGENCY -->
+<div class="page" id="page9">
+  <h2 class="animate-text" style="font-size:32px;">For You 💕</h2>
+  <div class="glass">
+    <p class="animate-text delay-1" style="font-size:17px;margin-bottom:20px;">When you need a reminder...</p>
+    <button class="animate-text delay-2" onclick="sad()">Click for love & support</button>
+    <div id="sadMsg" style="display:none;margin-top:25px;">
+      <p class="animate-text" style="font-size:18px;">You're beautiful 🌹</p>
+      <p class="animate-text delay-1" style="font-size:18px;">You're amazing 💕</p>
+      <p class="animate-text delay-2" style="font-size:18px;">I love you so much 💖</p>
+      <p class="animate-text delay-3" style="font-size:18px;">You're my everything 👑</p>
+      <p class="animate-text delay-4" style="font-size:18px; font-weight:600;">- Sultan</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+  <button id="prevBtn" onclick="prevPage()">← Previous</button>
+  <button id="nextBtn" onclick="nextPage()">Next →</button>
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 9;
+
+// Typing animation for page 1
+let text = "Happy Valentine's Day, My Love 💕";
+let i = 0;
+function type(){
+  if(i < text.length){
+    document.getElementById("typingTitle").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 80);
+  }
+}
+
+// Initialize
+window.onload = function(){
+  type();
+  updateNav();
+};
+
+// Page navigation
+function showPage(pageNum){
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  document.getElementById('page' + pageNum).classList.add('active');
+  currentPage = pageNum;
+  document.getElementById('pageNum').textContent = pageNum + ' / ' + totalPages;
+  updateNav();
+  window.scrollTo(0,0);
+}
+
+function nextPage(){
+  if(currentPage < totalPages){
+    showPage(currentPage + 1);
+  }
+}
+
+function prevPage(){
+  if(currentPage > 1){
+    showPage(currentPage - 1);
+  }
+}
+
+function updateNav(){
+  document.getElementById('prevBtn').style.opacity = currentPage === 1 ? '0.4' : '1';
+  document.getElementById('nextBtn').style.opacity = currentPage === totalPages ? '0.4' : '1';
+  document.getElementById('prevBtn').style.cursor = currentPage === 1 ? 'not-allowed' : 'pointer';
+  document.getElementById('nextBtn').style.cursor = currentPage === totalPages ? 'not-allowed' : 'pointer';
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight') nextPage();
+  if(e.key === 'ArrowLeft') prevPage();
+});
+
+// Dark mode
+function toggleMode(){
+  document.body.classList.toggle("dark");
+  document.getElementById("modeBtn").textContent = 
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+}
+
+// Surprise hearts
+function surprise(){
+  document.getElementById("surpriseMsg").style.display = "block";
+  const hearts = ["💕", "💖", "💗", "💝", "❤️", "🌹"];
+  for(let i = 0; i < 20; i++){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.bottom = "0";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  }
+}
+
+// Quiz
+function quiz(correct){
+  document.getElementById("quizResult").innerHTML = 
+    correct ? "✅ Correct! I love EVERYTHING about you 💕" : "❌ Try again, my love! 😊";
+}
+
+// Scanner
+function scan(){
+  document.getElementById("bar").style.width = "100%";
+  setTimeout(() => {
+    document.getElementById("scanResult").innerHTML = 
+      "💕 100% Beautiful<br>🌹 100% Perfect<br>👑 100% Queen Material<br>💖 ∞% Loved by Sultan";
+  }, 2000);
+}
+
+// Hacker
+function hack(){
+  let h = document.getElementById("hacker");
+  h.style.display = "block";
+  setTimeout(() => h.style.display = "none", 3500);
+}
+
+// Emergency
+function sad(){
+  document.getElementById("sadMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>
